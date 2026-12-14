@@ -14,6 +14,9 @@
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
     <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Firebase SDK (Compat - Tek Dosya HTML Uyumlu) -->
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 
     <style>
         @font-face {
@@ -123,12 +126,17 @@
                         <i data-lucide="ferris-wheel" class="w-7 h-7"></i>
                     </div>
                     <div>
-                        <div class="flex items-center gap-2">
+                        <div class="flex flex-wrap items-center gap-2">
                             <h1 class="font-display text-xl sm:text-3xl font-bold text-slate-950 leading-none">
                                 1. Sınıf Okuma Çarkı
                             </h1>
                             <span class="hidden md:inline-block px-2.5 py-1 rounded-full bg-rose-600 text-white text-xs sm:text-sm font-bold shadow-2xs">
                                 Akıllı Tahta
+                            </span>
+                            <!-- Bulut Eşitleme Durum Rozeti -->
+                            <span id="syncStatusBadge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-100 text-amber-900 border border-amber-300 text-xs font-bold">
+                                <span id="syncStatusDot" class="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
+                                <span id="syncStatusText">Buluta Bağlanıyor...</span>
                             </span>
                         </div>
                         <p class="text-sm sm:text-base font-bold text-indigo-700 mt-1" id="activeFilterSummary">
@@ -437,6 +445,50 @@
     <script>
         if (typeof lucide !== "undefined") {
             lucide.createIcons();
+        }
+
+        // =====================================================================
+        // 0. FIREBASE CANLI SENKRONİZASYON AYARLARI
+        // =====================================================================
+        const firebaseConfig = {
+            apiKey: "AIzaSyAFOMWp7ioqlvC_1YyD84-c7OdCF8cuwag",
+            authDomain: "okuma-carki-a47b5.firebaseapp.com",
+            databaseURL: "https://okuma-carki-a47b5-default-rtdb.europe-west1.firebasedatabase.app",
+            projectId: "okuma-carki-a47b5",
+            storageBucket: "okuma-carki-a47b5.firebasestorage.app",
+            messagingSenderId: "20596568228",
+            appId: "1:20596568228:web:41ce033a5835125fe2f631"
+        };
+
+        let dbRef = null;
+        try {
+            if (typeof firebase !== "undefined") {
+                firebase.initializeApp(firebaseConfig);
+                dbRef = firebase.database().ref("sinif_1_okuma_carki");
+            }
+        } catch (err) {
+            console.error("Firebase başlatma hatası:", err);
+        }
+
+        function setSyncBadge(status) {
+            const badge = document.getElementById("syncStatusBadge");
+            const dot = document.getElementById("syncStatusDot");
+            const text = document.getElementById("syncStatusText");
+            if (!badge || !dot || !text) return;
+
+            if (status === "connected") {
+                badge.className = "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-900 border border-emerald-300 text-xs font-bold";
+                dot.className = "w-2 h-2 rounded-full bg-emerald-600";
+                text.textContent = "Canlı Eşitlendi";
+            } else if (status === "syncing") {
+                badge.className = "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-sky-100 text-sky-900 border border-sky-300 text-xs font-bold";
+                dot.className = "w-2 h-2 rounded-full bg-sky-600 animate-ping";
+                text.textContent = "Kaydediliyor...";
+            } else {
+                badge.className = "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-rose-100 text-rose-900 border border-rose-300 text-xs font-bold";
+                dot.className = "w-2 h-2 rounded-full bg-rose-600";
+                text.textContent = "Çevrimdışı (Yerel)";
+            }
         }
 
         // =====================================================================
@@ -1030,38 +1082,85 @@
             return pool.filter(item => getItemCategoryKey(item) === state.selectedCategory);
         }
 
-        function saveState() {
-            try {
-                localStorage.setItem(STORAGE_KEY, JSON.stringify({
-                    allItems: state.allItems,
-                    manualTextItems: state.manualTextItems,
-                    readHistory: state.readHistory,
-                    selectedLetters: state.selectedLetters,
-                    focusNewLetter: state.focusNewLetter,
-                    lastFocusedLetter: state.lastFocusedLetter,
-                    selectedCategory: state.selectedCategory,
-                    isUpperCase: state.isUpperCase,
-                    soundEnabled: state.soundEnabled
-                }));
-            } catch (e) {}
+        // =====================================================================
+        // BULUT (FIREBASE) + YEREL KAYIT VE CANLI DİNLEME
+        // =====================================================================
+        function applySavedData(p) {
+            if (!p || typeof p !== "object") return;
+            if (Array.isArray(p.allItems)) state.allItems = p.allItems;
+            state.manualTextItems = Array.isArray(p.manualTextItems) ? p.manualTextItems : [];
+            state.readHistory = Array.isArray(p.readHistory) ? p.readHistory : [];
+            state.selectedLetters = Array.isArray(p.selectedLetters) ? p.selectedLetters : [];
+            if (typeof p.focusNewLetter === "boolean") state.focusNewLetter = p.focusNewLetter;
+            if (typeof p.lastFocusedLetter === "string") state.lastFocusedLetter = p.lastFocusedLetter;
+            if (p.selectedCategory !== undefined) state.selectedCategory = p.selectedCategory;
+            if (typeof p.isUpperCase === "boolean") state.isUpperCase = p.isUpperCase;
+            if (typeof p.soundEnabled === "boolean") state.soundEnabled = p.soundEnabled;
         }
 
-        function loadState() {
+        function saveState() {
+            const payload = {
+                allItems: state.allItems,
+                manualTextItems: state.manualTextItems,
+                readHistory: state.readHistory,
+                selectedLetters: state.selectedLetters,
+                focusNewLetter: state.focusNewLetter,
+                lastFocusedLetter: state.lastFocusedLetter,
+                selectedCategory: state.selectedCategory,
+                isUpperCase: state.isUpperCase,
+                soundEnabled: state.soundEnabled,
+                updatedAt: Date.now()
+            };
+
+            // 1. Çevrimdışı yedek olarak tarayıcıya kaydet
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+            } catch (e) {}
+
+            // 2. Firebase Realtime Database'e canlı gönder
+            if (dbRef) {
+                setSyncBadge("syncing");
+                dbRef.set(payload)
+                    .then(() => setSyncBadge("connected"))
+                    .catch((err) => {
+                        console.error("Firebase kayıt hatası:", err);
+                        setSyncBadge("offline");
+                    });
+            }
+        }
+
+        function initCloudSync() {
+            // İlk açılışta varsa yerel yedeği hızlıca yükle
             try {
                 const raw = localStorage.getItem(STORAGE_KEY);
-                if (raw) {
-                    const p = JSON.parse(raw);
-                    if (Array.isArray(p.allItems)) state.allItems = p.allItems;
-                    if (Array.isArray(p.manualTextItems)) state.manualTextItems = p.manualTextItems;
-                    if (Array.isArray(p.readHistory)) state.readHistory = p.readHistory;
-                    if (Array.isArray(p.selectedLetters)) state.selectedLetters = p.selectedLetters;
-                    if (typeof p.focusNewLetter === "boolean") state.focusNewLetter = p.focusNewLetter;
-                    if (typeof p.lastFocusedLetter === "string") state.lastFocusedLetter = p.lastFocusedLetter;
-                    if (p.selectedCategory !== undefined) state.selectedCategory = p.selectedCategory;
-                    if (typeof p.isUpperCase === "boolean") state.isUpperCase = p.isUpperCase;
-                    if (typeof p.soundEnabled === "boolean") state.soundEnabled = p.soundEnabled;
-                }
+                if (raw) applySavedData(JSON.parse(raw));
             } catch (e) {}
+
+            if (!dbRef) {
+                setSyncBadge("offline");
+                return;
+            }
+
+            // Buluttaki değişiklikleri anlık dinle (Telefon <-> Bilgisayar)
+            dbRef.on("value", (snapshot) => {
+                const cloudData = snapshot.val();
+                if (cloudData) {
+                    applySavedData(cloudData);
+                    try {
+                        localStorage.setItem(STORAGE_KEY, JSON.stringify(cloudData));
+                    } catch (e) {}
+                    if (!state.isSpinning) {
+                        updateUI();
+                    }
+                    setSyncBadge("connected");
+                } else {
+                    // Veritabanı henüz boşsa mevcut ilk listeyi buluta yükle
+                    saveState();
+                }
+            }, (error) => {
+                console.error("Firebase okuma hatası:", error);
+                setSyncBadge("offline");
+            });
         }
 
         // =====================================================================
@@ -1662,7 +1761,6 @@
 
             if (newEntries.length === 0) return;
 
-            // Mevcut öğelerin Türkçe büyük/küçük harf duyarsız kontrol kümesi
             const existingLowerSet = new Set(
                 state.allItems.map(item => item.trim().toLocaleLowerCase("tr-TR"))
             );
@@ -1744,7 +1842,6 @@
         // =====================================================================
         spinBtn.addEventListener("click", () => spinWheel(1));
 
-        // Seçenekler Açılır Menü Kontrolü
         optionsBtn.addEventListener("click", (e) => {
             e.stopPropagation();
             optionsMenu.classList.toggle("hidden");
@@ -1756,7 +1853,6 @@
             }
         });
 
-        // "Yeni Harfe Ağırlık" Alt Tuşu
         focusNewLetterBtn.addEventListener("click", () => {
             if (state.isSpinning) return;
             state.focusNewLetter = !state.focusNewLetter;
@@ -1964,7 +2060,7 @@
         // =====================================================================
         window.addEventListener("load", () => {
             buildCarnivalBulbs();
-            loadState();
+            initCloudSync();
             updateUI();
             resizeCanvas();
         });
