@@ -1,0 +1,1973 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>1. Sınıf - Okuma Çarkı | Lunapark Şans Çarkı</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- TTKB Dik Temel Abece ve Okul Yazısı Uyumlu Fontlar -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&display=swap" rel="stylesheet">
+    <!-- Canvas Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        @font-face {
+            font-family: 'TTKB Dik Temel Abece';
+            src: local('TTKB Dik Temel Abece'),
+                 local('TTKB Dik Temel Abece Bold'),
+                 local('TTKBDikTemelAbece');
+            font-display: swap;
+        }
+
+        * {
+            font-family: 'TTKB Dik Temel Abece', 'Andika', 'Century Gothic', sans-serif !important;
+            -webkit-font-smoothing: antialiased;
+            text-rendering: optimizeLegibility;
+        }
+
+        body {
+            font-family: 'TTKB Dik Temel Abece', 'Andika', 'Century Gothic', sans-serif;
+            background: linear-gradient(180deg, #0284c7 0%, #38bdf8 48%, #e0f2fe 78%, #fde047 79%, #facc15 100%);
+            user-select: none;
+            overflow-x: hidden;
+        }
+        .font-display {
+            font-family: 'TTKB Dik Temel Abece', 'Andika', 'Century Gothic', sans-serif;
+            font-weight: 700;
+            letter-spacing: 0.015em;
+        }
+
+        .carnival-awning {
+            background: repeating-linear-gradient(
+                90deg,
+                #ef4444 0px,
+                #ef4444 36px,
+                #ffffff 36px,
+                #ffffff 72px
+            );
+            box-shadow: 0 6px 14px rgba(153, 27, 27, 0.25);
+        }
+
+        @keyframes bulb-glow {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.45; transform: scale(0.85); }
+        }
+        .bulb-even { animation: bulb-glow 1.2s infinite ease-in-out; }
+        .bulb-odd  { animation: bulb-glow 1.2s infinite ease-in-out 0.6s; }
+
+        @keyframes pulse-scale {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); }
+            50% { transform: translate(-50%, -50%) scale(1.07); }
+        }
+        .spin-btn-pulse:not(:disabled) {
+            animation: pulse-scale 1.8s infinite ease-in-out;
+        }
+
+        @keyframes pointer-tick {
+            0% { transform: translateX(-50%) rotate(0deg); }
+            45% { transform: translateX(-50%) rotate(-26deg); }
+            100% { transform: translateX(-50%) rotate(0deg); }
+        }
+        .pointer-animate {
+            animation: pointer-tick 0.11s ease-out;
+        }
+
+        @keyframes card-pop {
+            0% { opacity: 0; transform: scale(0.45) rotate(-6deg); }
+            75% { opacity: 1; transform: scale(1.04) rotate(1.5deg); }
+            100% { opacity: 1; transform: scale(1) rotate(0deg); }
+        }
+        .modal-pop {
+            animation: card-pop 0.42s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+
+        @keyframes float-cloud {
+            0%, 100% { transform: translateX(0px); }
+            50% { transform: translateX(18px); }
+        }
+        .cloud-float {
+            animation: float-cloud 9s infinite ease-in-out;
+        }
+
+        ::-webkit-scrollbar { width: 7px; height: 7px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between text-slate-800 relative">
+
+    <!-- Dekoratif Lunapark Bulutları -->
+    <div class="pointer-events-none fixed inset-0 overflow-hidden z-0">
+        <div class="cloud-float absolute top-24 left-8 w-36 h-12 bg-white/75 rounded-full blur-[1px]"></div>
+        <div class="cloud-float absolute top-36 right-12 w-44 h-14 bg-white/70 rounded-full blur-[1px]" style="animation-delay: -4s;"></div>
+        <div class="cloud-float absolute top-64 left-1/4 w-28 h-10 bg-white/60 rounded-full blur-[1px]" style="animation-delay: -2s;"></div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- ÜST LUNAPARK TENTESİ VE KONTROL ÇUBUĞU                                -->
+    <!-- ===================================================================== -->
+    <header class="w-full z-30 shadow-lg relative">
+        <div class="carnival-awning h-4 w-full"></div>
+
+        <div class="bg-white px-3 py-3 sm:px-6 border-b-4 border-amber-400">
+            <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+                <!-- Sol Başlık -->
+                <div class="flex items-center gap-3">
+                    <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-rose-600 via-red-600 to-amber-500 flex items-center justify-center text-white shadow-md border-2 border-amber-300">
+                        <i data-lucide="ferris-wheel" class="w-7 h-7"></i>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <h1 class="font-display text-xl sm:text-3xl font-bold text-slate-950 leading-none">
+                                1. Sınıf Okuma Çarkı
+                            </h1>
+                            <span class="hidden md:inline-block px-2.5 py-1 rounded-full bg-rose-600 text-white text-xs sm:text-sm font-bold shadow-2xs">
+                                Akıllı Tahta
+                            </span>
+                        </div>
+                        <p class="text-sm sm:text-base font-bold text-indigo-700 mt-1" id="activeFilterSummary">
+                            Seçili: Tüm Harfler • 2 Harfli
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Sağ Öğretmen Kontrol Butonları -->
+                <div class="flex flex-wrap items-center gap-2">
+                    <!-- Seçenekler Butonu ve Açılır Menüsü -->
+                    <div class="relative" id="optionsDropdownWrapper">
+                        <button id="optionsBtn" type="button" class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl font-bold text-sm sm:text-base border-2 transition cursor-pointer bg-slate-100 text-slate-900 border-slate-300 hover:bg-slate-200">
+                            <i data-lucide="sliders-horizontal" class="w-5 h-5"></i>
+                            <span>Seçenekler</span>
+                            <span id="optionsActiveDot" class="hidden w-2.5 h-2.5 rounded-full bg-amber-300"></span>
+                            <i data-lucide="chevron-down" class="w-4 h-4"></i>
+                        </button>
+
+                        <!-- Seçenekler Alt Menüsü -->
+                        <div id="optionsMenu" class="hidden absolute right-0 mt-2 w-72 bg-white rounded-2xl shadow-2xl border-2 border-amber-400 p-3 z-50">
+                            <div class="text-xs font-extrabold text-slate-500 uppercase tracking-wider px-2 pb-1.5 border-b border-slate-200 mb-2">
+                                Çark Seçenekleri
+                            </div>
+                            <button id="focusNewLetterBtn" type="button" class="w-full flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl font-bold text-sm transition cursor-pointer bg-amber-50 hover:bg-amber-100 text-slate-900 border-2 border-amber-300 text-left">
+                                <div class="flex items-center gap-2">
+                                    <i data-lucide="target" class="w-5 h-5 shrink-0"></i>
+                                    <div>
+                                        <div class="leading-tight">Yeni Harfe Ağırlık</div>
+                                        <div id="focusNewLetterSub" class="text-xs font-normal text-slate-600 mt-0.5">
+                                            Yalnız "r" harfi içerenler
+                                        </div>
+                                    </div>
+                                </div>
+                                <span id="focusNewLetterBadge" class="px-2 py-0.5 rounded-lg text-xs font-extrabold bg-slate-200 text-slate-700 shrink-0">
+                                    Kapalı
+                                </span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Kelime / Metin Ekle Butonu -->
+                    <button id="openManageModalBtn" type="button" class="flex items-center gap-1.5 px-4 py-2 bg-gradient-to-r from-indigo-700 to-blue-700 hover:from-indigo-800 hover:to-blue-800 active:scale-95 text-white font-bold rounded-xl shadow-md transition cursor-pointer text-sm sm:text-base">
+                        <i data-lucide="plus-circle" class="w-5 h-5"></i>
+                        <span>Kelime / Metin Ekle</span>
+                    </button>
+
+                    <!-- BÜYÜK / küçük harf geçişi -->
+                    <button id="toggleCaseBtn" type="button" class="flex items-center gap-1.5 px-3.5 py-2 bg-amber-300 hover:bg-amber-400 active:scale-95 text-slate-950 font-bold rounded-xl border-2 border-amber-500 transition cursor-pointer text-sm sm:text-base">
+                        <i data-lucide="case-sensitive" class="w-5 h-5 text-slate-900"></i>
+                        <span id="caseBtnText">küçük</span>
+                    </button>
+
+                    <!-- Ses Aç/Kapat -->
+                    <button id="toggleSoundBtn" type="button" class="p-2.5 bg-slate-100 hover:bg-slate-200 active:scale-95 text-slate-800 rounded-xl border-2 border-slate-300 transition cursor-pointer" title="Sesi Aç / Kapat">
+                        <i data-lucide="volume-2" id="soundIcon" class="w-5 h-5 text-indigo-700"></i>
+                    </button>
+
+                    <!-- Tam Ekran -->
+                    <button id="fullscreenBtn" type="button" class="p-2.5 bg-slate-100 hover:bg-slate-200 active:scale-95 text-slate-800 rounded-xl border-2 border-slate-300 transition cursor-pointer" title="Tam Ekran (Akıllı Tahta)">
+                        <i data-lucide="maximize" class="w-5 h-5 text-slate-800"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- ANA İÇERİK: SOL HARF SEÇİCİ + ORTA LUNAPARK ÇARKI + SAĞ OKUDUKLARIMIZ  -->
+    <!-- ===================================================================== -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-5 py-3 grid grid-cols-1 lg:grid-cols-12 gap-3.5 items-center z-10">
+
+        <!-- SOL PANEL: HARF SEÇİM TAHTASI -->
+        <aside class="lg:col-span-3 bg-white rounded-3xl p-4 shadow-xl border-3 border-amber-400 flex flex-col gap-3 order-2 lg:order-1">
+            <div class="flex items-center justify-between border-b-2 border-slate-200 pb-2">
+                <div class="flex items-center gap-2">
+                    <span class="w-3.5 h-3.5 rounded-full bg-rose-600"></span>
+                    <h2 class="font-display font-bold text-lg sm:text-xl text-slate-900">Harfleri Seç</h2>
+                </div>
+                <button id="clearLetterFilterBtn" type="button" class="hidden text-xs sm:text-sm font-bold text-white bg-rose-600 hover:bg-rose-700 px-2.5 py-1 rounded-lg transition cursor-pointer">
+                    Temizle
+                </button>
+            </div>
+
+            <!-- Maarif Modeli Harf Grupları Hızlı Seçim Butonları -->
+            <div class="grid grid-cols-5 gap-1.5">
+                <button type="button" data-group="1" class="group-select-btn text-xs sm:text-sm font-bold text-indigo-950 bg-indigo-100 hover:bg-indigo-200 py-1.5 rounded-xl border-2 border-indigo-300 transition cursor-pointer" title="1. Grup: A, N, E, T, İ, L">
+                    1. Grup
+                </button>
+                <button type="button" data-group="2" class="group-select-btn text-xs sm:text-sm font-bold text-indigo-950 bg-indigo-100 hover:bg-indigo-200 py-1.5 rounded-xl border-2 border-indigo-300 transition cursor-pointer" title="2. Grup Dahil: + O, K, U, R, I, M">
+                    2. Grup
+                </button>
+                <button type="button" data-group="3" class="group-select-btn text-xs sm:text-sm font-bold text-indigo-950 bg-indigo-100 hover:bg-indigo-200 py-1.5 rounded-xl border-2 border-indigo-300 transition cursor-pointer" title="3. Grup Dahil: + Ü, S, Ö, Y, D, Z">
+                    3. Grup
+                </button>
+                <button type="button" data-group="4" class="group-select-btn text-xs sm:text-sm font-bold text-indigo-950 bg-indigo-100 hover:bg-indigo-200 py-1.5 rounded-xl border-2 border-indigo-300 transition cursor-pointer" title="4. Grup Dahil: + Ç, B, G, C, Ş">
+                    4. Grup
+                </button>
+                <button type="button" data-group="5" class="group-select-btn text-xs sm:text-sm font-bold text-indigo-950 bg-indigo-100 hover:bg-indigo-200 py-1.5 rounded-xl border-2 border-indigo-300 transition cursor-pointer" title="5. Grup Dahil: + P, H, V, Ğ, F, J">
+                    5. Grup
+                </button>
+            </div>
+
+            <p class="text-xs sm:text-sm font-bold text-slate-700 leading-snug">
+                Seçilen harflerle oluşan hece ve kelimeler öğretim sırasıyla çarka gelir:
+            </p>
+
+            <!-- 29 Harf Buton Izgarası -->
+            <div id="letterGridContainer" class="grid grid-cols-6 sm:grid-cols-8 lg:grid-cols-5 gap-1.5 max-h-[270px] lg:max-h-[340px] overflow-y-auto pr-0.5"></div>
+
+            <!-- Seçili Harf Bilgi Kutusu -->
+            <div id="selectedLetterInfoBox" class="bg-sky-100 border-2 border-sky-300 rounded-2xl p-2.5 text-center">
+                <span class="text-xs sm:text-sm font-bold text-sky-950" id="selectedLetterText">
+                    Şu an tüm harflerin içerikleri öğretim sırasıyla gösteriliyor.
+                </span>
+            </div>
+        </aside>
+
+        <!-- ORTA PANEL: KATEGORİ SEKMELERİ VE LUNAPARK ÇARKI -->
+        <section class="lg:col-span-6 flex flex-col items-center justify-center gap-2.5 order-1 lg:order-2">
+            <!-- Kategori Sekmeleri -->
+            <div id="categoryTabsContainer" class="flex flex-wrap items-center justify-center gap-2 w-full"></div>
+
+            <!-- Çark Kapsayıcısı -->
+            <div id="wheelWrapper" class="relative flex flex-col items-center justify-center my-1">
+                <!-- Üst Kırmızı Üçgen Gösterge Dili -->
+                <div id="wheelPointer" class="absolute -top-5 left-1/2 -translate-x-1/2 z-30 drop-shadow-xl origin-top">
+                    <svg width="52" height="60" viewBox="0 0 46 54" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M23 52L4 15C4 7.8203 9.8203 2 17 2H29C36.1797 2 42 7.8203 42 15L23 52Z" fill="#DC2626" stroke="#FFFFFF" stroke-width="4.5"/>
+                        <circle cx="23" cy="14" r="5.5" fill="#FDE047"/>
+                    </svg>
+                </div>
+
+                <!-- Lunapark Ampullü Dış Çerçeve -->
+                <div class="relative rounded-full p-4 sm:p-4.5 bg-gradient-to-b from-rose-600 via-red-600 to-rose-800 shadow-[0_18px_42px_rgba(127,29,29,0.45)] border-4 border-amber-300">
+                    <div id="carnivalBulbsContainer" class="pointer-events-none absolute inset-0 rounded-full"></div>
+                    <canvas id="wheelCanvas" class="rounded-full block cursor-grab active:cursor-grabbing relative z-10"></canvas>
+
+                    <button id="spinBtn" type="button" class="spin-btn-pulse absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-22 h-22 sm:w-26 sm:h-26 rounded-full bg-gradient-to-b from-amber-300 via-amber-400 to-orange-500 hover:from-amber-200 hover:to-orange-400 active:scale-90 text-slate-950 font-display font-bold text-xl sm:text-2xl tracking-wide shadow-[0_8px_24px_rgba(0,0,0,0.45)] border-4 border-white flex flex-col items-center justify-center cursor-pointer z-20 disabled:opacity-60 disabled:cursor-not-allowed transition">
+                        <span>ÇEVİR</span>
+                    </button>
+                </div>
+
+                <!-- Lunapark Çark Ayaklığı -->
+                <div class="w-44 sm:w-52 h-6 -mt-2 bg-gradient-to-b from-rose-700 to-rose-950 rounded-b-2xl border-x-4 border-b-4 border-amber-300 shadow-lg z-0"></div>
+            </div>
+
+            <!-- Çark Boşaldıysa Hızlı Yenileme Çubuğu -->
+            <div id="depletedBanner" class="hidden flex items-center gap-3 px-5 py-2.5 bg-white rounded-2xl shadow-lg border-3 border-amber-400">
+                <span class="text-sm sm:text-base font-bold text-slate-900" id="depletedText">Bu gruptaki tüm öğeler okundu!</span>
+                <button id="quickRestoreBtn" type="button" class="px-4 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl text-sm transition cursor-pointer">
+                    Yeniden Doldur
+                </button>
+            </div>
+        </section>
+
+        <!-- SAĞ PANEL: OKUDUKLARIMIZ KUTUSU -->
+        <aside class="lg:col-span-3 bg-white rounded-3xl p-4 shadow-xl border-3 border-emerald-400 flex flex-col gap-3 order-3">
+            <div class="flex items-center justify-between border-b-2 border-slate-200 pb-2">
+                <div class="flex items-center gap-2">
+                    <i data-lucide="award" class="w-6 h-6 text-emerald-700"></i>
+                    <h2 class="font-display font-bold text-lg sm:text-xl text-slate-900">Okuduklarımız</h2>
+                    <span id="readCountBadge" class="px-2.5 py-0.5 rounded-full bg-emerald-600 text-white text-xs sm:text-sm font-bold">0</span>
+                </div>
+                <button id="restoreAllReadBtn" type="button" class="hidden text-xs sm:text-sm font-bold text-indigo-800 bg-indigo-100 hover:bg-indigo-200 px-2.5 py-1 rounded-lg border border-indigo-300 transition cursor-pointer">
+                    Geri Koy
+                </button>
+            </div>
+
+            <p class="text-xs sm:text-sm font-bold text-slate-700 leading-snug">
+                Okunan ve <strong>"Aferin"</strong> ile kutlanan kelimeler burada birikir:
+            </p>
+
+            <div id="readHistoryList" class="flex flex-wrap gap-2 min-h-[100px] max-h-[270px] lg:max-h-[350px] overflow-y-auto content-start p-2.5 bg-emerald-50 rounded-2xl border-2 border-emerald-200">
+                <span class="text-xs sm:text-sm font-bold text-slate-500 m-auto text-center py-6">
+                    Henüz okunan öğe yok. Çarkı çevirin!
+                </span>
+            </div>
+        </aside>
+    </main>
+
+    <!-- Alt Çimen Şeridi -->
+    <footer class="w-full bg-emerald-700 border-t-4 border-emerald-500 text-white text-center py-2 px-4 text-xs sm:text-sm font-bold z-10 shadow-inner">
+        İpucu: Çarkı <strong>ÇEVİR</strong> düğmesiyle, <strong>Boşluk</strong> tuşuyla veya akıllı tahtada parmağınızla savurarak çevirebilirsiniz.
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- 1. ÇIKAN DİLİM KARTI (DİNLE • HECELE • AFERİN • ÇARKA DÖN)            -->
+    <!-- ===================================================================== -->
+    <div id="resultModal" class="fixed inset-0 bg-slate-950/75 backdrop-blur-xs hidden items-center justify-center p-4 z-50">
+        <div class="modal-pop bg-white rounded-3xl max-w-2xl w-full p-6 sm:p-8 text-center shadow-2xl border-4 border-amber-400 relative overflow-hidden">
+            <div class="carnival-awning absolute top-0 left-0 right-0 h-3.5"></div>
+
+            <div class="flex flex-wrap items-center justify-center gap-2.5 mt-1.5 mb-2">
+                <span id="winnerCategoryBadge" class="px-4 py-1.5 rounded-full bg-indigo-700 text-white text-sm sm:text-base font-bold shadow-2xs">
+                    2 Harfli
+                </span>
+            </div>
+
+            <div class="my-4 py-10 px-6 rounded-3xl bg-gradient-to-br from-amber-50 via-yellow-50 to-amber-100 border-4 border-amber-400 shadow-inner flex flex-col items-center justify-center min-h-[220px]">
+                <div id="winnerTextDisplay" class="font-display font-bold text-slate-950 break-words leading-tight select-text tracking-wide" style="font-size: clamp(4.5rem, 13vw, 8.5rem);">
+                    at
+                </div>
+                <div id="syllableBreakdownBox" class="hidden mt-5 flex flex-wrap items-center justify-center gap-3"></div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3 mt-4">
+                <button id="listenBtn" type="button" class="py-3.5 px-5 bg-sky-600 hover:bg-sky-700 active:scale-95 text-white font-bold rounded-2xl text-lg sm:text-xl shadow-md transition cursor-pointer flex items-center justify-center gap-2.5">
+                    <i data-lucide="volume-2" class="w-6 h-6"></i>
+                    <span>Dinle</span>
+                </button>
+                <button id="syllableBtn" type="button" class="py-3.5 px-5 bg-amber-500 hover:bg-amber-600 active:scale-95 text-slate-950 font-bold rounded-2xl text-lg sm:text-xl shadow-md transition cursor-pointer flex items-center justify-center gap-2.5">
+                    <i data-lucide="puzzle" class="w-6 h-6"></i>
+                    <span>Hecele</span>
+                </button>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3 mt-3">
+                <button id="aferinBtn" type="button" class="py-4 px-5 bg-gradient-to-r from-emerald-600 to-green-700 hover:from-emerald-700 hover:to-green-800 active:scale-95 text-white font-bold rounded-2xl text-lg sm:text-xl shadow-lg transition cursor-pointer flex items-center justify-center gap-2.5">
+                    <i data-lucide="star" class="w-6 h-6 fill-current"></i>
+                    <span>Aferin! (Okuduk)</span>
+                </button>
+                <button id="backToWheelBtn" type="button" class="py-4 px-5 bg-slate-200 hover:bg-slate-300 active:scale-95 text-slate-900 font-bold rounded-2xl text-lg sm:text-xl border-2 border-slate-400 transition cursor-pointer flex items-center justify-center gap-2.5">
+                    <i data-lucide="rotate-ccw" class="w-6 h-6"></i>
+                    <span>Çarka Dön</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- 2. KELİME / HECE / METİN EKLEME VE KATEGORİ YÖNETİM PANELİ MODALI     -->
+    <!-- ===================================================================== -->
+    <div id="manageModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm hidden items-center justify-center p-4 z-50">
+        <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden">
+            <div class="px-6 py-4 bg-gradient-to-r from-rose-600 to-amber-500 text-white flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <i data-lucide="edit-3" class="w-6 h-6"></i>
+                    <h2 class="font-display text-xl sm:text-2xl font-bold">Kelime / Hece / Metin Ekle</h2>
+                </div>
+                <button id="closeManageModalBtn" type="button" class="p-1.5 hover:bg-white/20 rounded-xl transition cursor-pointer">
+                    <i data-lucide="x" class="w-6 h-6"></i>
+                </button>
+            </div>
+
+            <div class="p-6 overflow-y-auto space-y-5 flex-1">
+                <div class="bg-amber-50/80 p-4 rounded-2xl border border-amber-200">
+                    <label for="newItemsInput" class="block text-sm sm:text-base font-extrabold text-slate-900 mb-1">
+                        Yeni Hece, Kelime veya Okuma Metni Ekle
+                    </label>
+                    <p class="text-xs sm:text-sm text-slate-600 mb-3">
+                        <strong>Virgül (,)</strong> veya <strong>alt satır</strong> ile toplu ekleme yapın. 3 ve üzeri kelimeli cümleler otomatik olarak <strong>Metin</strong> kategorisine eklenir; dilerseniz <strong>"Metin Olarak Ekle"</strong> butonunu da kullanabilirsiniz.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-2.5">
+                        <textarea id="newItemsInput" rows="2" placeholder="Örn: el al ela, el ele, Ali okula koş." class="flex-1 px-4 py-2.5 rounded-xl border-2 border-amber-300 focus:border-rose-500 focus:outline-none font-bold text-slate-800 text-base resize-none bg-white"></textarea>
+                        <div class="flex flex-col gap-1.5 shrink-0">
+                            <button id="addItemsBtn" type="button" class="px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 active:scale-95 text-white font-extrabold rounded-xl shadow-md transition cursor-pointer flex items-center justify-center gap-2 text-sm">
+                                <i data-lucide="plus" class="w-4 h-4"></i>
+                                <span>Çarka Ekle</span>
+                            </button>
+                            <button id="addAsTextBtn" type="button" class="px-5 py-2 bg-purple-600 hover:bg-purple-700 active:scale-95 text-white font-extrabold rounded-xl shadow-sm transition cursor-pointer flex items-center justify-center gap-1.5 text-xs">
+                                <i data-lucide="file-text" class="w-3.5 h-3.5"></i>
+                                <span>Metin Olarak Ekle</span>
+                            </button>
+                        </div>
+                    </div>
+                    <!-- Ekleme Sonucu ve Tekrar Uyarı Kutusu -->
+                    <div id="addFeedbackMsg" class="text-xs sm:text-sm font-bold mt-2.5 hidden px-3.5 py-2 rounded-xl border"></div>
+                </div>
+
+                <!-- Hızlı Yükleme / Sıfırlama Butonları -->
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span class="text-sm font-extrabold text-slate-700">
+                        Kategorize İçerikler (Toplam <span id="modalItemCount">0</span>)
+                    </span>
+                    <div class="flex flex-wrap items-center gap-1.5">
+                        <button id="resetToDocsBtn" type="button" class="flex items-center gap-1 px-2.5 py-1.5 bg-indigo-100 hover:bg-indigo-200 text-indigo-900 font-bold rounded-xl text-xs border border-indigo-300 transition cursor-pointer">
+                            <i data-lucide="file-check" class="w-3.5 h-3.5"></i>
+                            <span>PDF Belgelerini Yükle</span>
+                        </button>
+                        <button id="resetToLettersBtn" type="button" class="flex items-center gap-1 px-2.5 py-1.5 bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold rounded-xl text-xs border border-amber-300 transition cursor-pointer">
+                            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                            <span>Sadece 29 Harf</span>
+                        </button>
+                        <button id="clearAllBtn" type="button" class="flex items-center gap-1 px-2.5 py-1.5 bg-rose-100 hover:bg-rose-200 text-rose-800 font-bold rounded-xl text-xs border border-rose-200 transition cursor-pointer">
+                            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                            <span>Tümünü Temizle</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div id="itemsListContainer" class="space-y-3 max-h-[260px] overflow-y-auto pr-1"></div>
+            </div>
+
+            <div class="px-6 py-3.5 bg-slate-50 border-t border-slate-200 flex justify-end">
+                <button id="doneManageBtn" type="button" class="px-6 py-2 bg-slate-800 hover:bg-slate-900 text-white font-bold rounded-xl transition cursor-pointer">
+                    Kaydet ve Kapat
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- JAVASCRIPT UYGULAMA MANTIĞI                                          -->
+    <!-- ===================================================================== -->
+    <script>
+        if (typeof lucide !== "undefined") {
+            lucide.createIcons();
+        }
+
+        // =====================================================================
+        // 1. SABİTLER VE VERİ HAVUZU
+        // =====================================================================
+        const MAARIF_LETTERS = [
+            "A", "N", "E", "T", "İ", "L",
+            "O", "K", "U", "R", "I", "M",
+            "Ü", "S", "Ö", "Y", "D", "Z",
+            "Ç", "B", "G", "C", "Ş",
+            "P", "H", "V", "Ğ", "F", "J"
+        ];
+
+        const PDF_EXTRACTED_ITEMS = [
+            // 2 Harfli
+            "at", "et", "ta", "te", "an", "en", "na", "ne", "in", "it", "ni", "ti",
+            "al", "el", "il", "la", "le", "li", "on", "ot", "ol", "no", "to", "lo",
+            "ak", "ek", "ik", "ok", "ka", "ke", "ki", "ko", "un", "ut", "ul", "uk",
+            "nu", "tu", "lu", "ku", "ar", "er", "ir", "or", "ur", "ra", "re", "ri",
+            "ro", "ru", "ev",
+            // 3 Harfli
+            "ant", "tat", "tan", "ten", "net", "Ata", "ana", "ani", "ait", "eti",
+            "iti", "ata", "ete", "Nil", "nal", "tel", "Ela", "ala", "ele", "ile",
+            "Ali", "lan", "let", "lat", "til", "Ant", "ton", "not", "alo", "ona",
+            "oto", "non", "nol", "lon", "lot", "lol", "tot", "tol", "tak", "tek",
+            "tok", "kal", "kel", "kek", "iki", "kok", "ulu", "onu", "kul", "kut",
+            "oku", "nar", "nur", "kar", "kir", "ara", "ter", "kur", "tur", "rol",
+            "ene", "nen", "nan", "lal", "iri", "ekti", "alır",
+            // 4 Harfli
+            "tane", "nene", "nane", "anne", "inat", "nine", "etin", "elle", "lale",
+            "Lale", "elli", "etli", "enli", "lila", "ilan", "alan", "ilet", "alet",
+            "Nail", "İnal", "teli", "elin", "ille", "olta", "otel", "nota", "Onat",
+            "etek", "elek", "leke", "kale", "ilik", "kele", "ekin", "enik", "toka",
+            "kene", "kilo", "koli", "koni", "İlke", "unlu", "onlu", "kule", "Tuna",
+            "koku", "kutu", "unut", "okul", "onun", "konu", "kula", "kolu", "kara",
+            "kare", "erik", "kuru", "kart", "kira", "kurt", "roka", "renk", "tren",
+            "Erol", "Onur", "Rana", "lira", "tara", "tere", "etti", "itti", "inan",
+            "alla", "illa", "anla", "aile", "neli", "atla", "elit", "elma", "eşek",
+            "koro", "rulo", "otur",
+            // 5 Harfli
+            "anten", "tente", "nenen", "nanen", "annen", "Atina", "ninni", "itina",
+            "itaat", "telli", "Nalan", "atlet", "Talat", "tatil", "anlat",
+            "Altan", "Linet", "alana", "telin", "lalen", "tatile", "ailene", "aileni",
+            "tanene", "annene", "ileti", "anneni", "annele", "otlat", "kelek", "kekik",
+            "tekne", "konak", "kelle", "tilki", "koala", "kokla", "kukla", "onluk",
+            "konuk", "kulak", "kutlu", "okula", "okulu", "kural", "kirli", "tarla",
+            "torun", "roket", "raket", "turna", "Turan", "Taner", "talan", "ekmek",
+            "Ertan", "İlker", "Kenan", "Tekir", "tarak", "kurak", "erken", "tart",
+            // 6 Harfli
+            "taneli", "naneli", "laleli", "laleni", "Atilla", "telini", "lalene",
+            "lalenin", "atleti", "atletin", "ailenin", "tatilin", "nanene", "el ele",
+            "tonton", "kantin", "lekeli", "etiket", "teneke", "ilikli", "ilkeli",
+            "kokulu", "konulu", "koltuk", "kutulu", "terlik", "Nurten", "elbise",
+            "renkli", "kareli", "ninene", "kullan", "tekrar",
+            // 7-10 Harfli
+            "tantana", "lokanta", "kekikli", "ilkokul", "anaokul", "kakaolu", "unutkan",
+            "etiketli", "ilettin", "eldiven", "kiralık", "kartlar", "karneni", "tarlana",
+            "koltukta", "korkuluk", "tekerlek", "tarlalara", "kertenkele",
+            // Okuma Metinleri
+            "Nine nane at.",
+            "Tane tane at.",
+            "At nine at.",
+            "Anne nane at.",
+            "At anne at.",
+            "Lale nal al.",
+            "Ata nal al.",
+            "Al, ata nal al.",
+            "Ali ile al.",
+            "Nail ile al.",
+            "Ala ata nal al.",
+            "Rana terlik al.",
+            "Eren konuk ol.",
+            "Erol erken kalk.",
+            "Kara toka tak.",
+            "Trene atla.",
+            "Kareli etek al.",
+            "Erik ile nar al.",
+            "Erkan nereli?",
+            "O nar kurtlu.",
+            "Nur onu kurtar.",
+            "Onur inekleri otlat.",
+            "Nurten renkli korkuluk al.",
+            "Taner, o roka ile narlar kurtlu.",
+            "Erol trene atlar.",
+            "Rana keke nar, erik, kakao at.",
+            "Onur kurttan korkar.",
+            "Nurten kalk, onu kurtar.",
+            "Eren korktu.",
+            "Eren kurttan korktu.",
+            "Onur onu kurtar.",
+            "Onu kurttan kurtar.",
+            "Onur, Eren'i koru.",
+            "Rana erken kalk.",
+            "Renkli etek al.",
+            "Renkli terlik al.",
+            "İki kilo erik tart.",
+            "İri iri erikler al.",
+            "At ile inekleri otlat.",
+            "Onur ile Eren erken kalkar.",
+            "Rana iki kareli etek al.",
+            "Erol renkli tekne kiralık.",
+            "Turan tarlalara iri roka ekti.",
+            "Nur renkli koltukta otur.",
+            "Ertan iki renkli lale alır.",
+            "İlker tekerlek al tak.",
+            "Eren Nur'u erken ara.",
+            "Eren tarlana roka ek.",
+            "Rana iki kilo nar al.",
+            "Nur ninene renkli terlik al.",
+            "Erkan renkli kartlar oku.",
+            "Nur renkli raket kullan.",
+            "Eren iki iri tren al.",
+            "Kenan iki iri kale kur.",
+            "Rana lila renkli iri toka tak.",
+            "Onur tarak al.",
+            "Erol anneni ara.",
+            "Rana nar tart.",
+            "Nur erken kalk.",
+            "Taner karneni al.",
+            "Erik ile nar tart.",
+            "Erik kilo on lira.",
+            "Erkan roka ek.",
+            "Onur onu ara.",
+            "Nur tekrar et.",
+            "Erol terlik al.",
+            "Rana, Nur ile iki tur at.",
+            "Eren Nur'u ara.",
+            "Ertan tekrar tekrar oku.",
+            "Erol erken kalk, konu oku.",
+            "Eren iki renkli lale al.",
+            "Rana tarak ile toka tak."
+        ];
+
+        const PROPER_NOUNS = new Set([
+            "Ali", "Ela", "Nil", "Nail", "İnal", "Onat", "İlke", "Tuna",
+            "Erol", "Onur", "Rana", "Atina", "Nalan", "Talat", "Altan",
+            "Linet", "Atilla", "Nurten", "Turan", "Taner", "Lale", "Ata",
+            "Eren", "Erkan", "Nur", "Ertan", "İlker", "Kenan", "Tekir"
+        ]);
+
+        const INITIAL_TEXT_ITEMS = [
+            "Nine nane at.",
+            "Tane tane at.",
+            "At nine at.",
+            "Anne nane at.",
+            "At anne at.",
+            "Lale nal al.",
+            "Ata nal al.",
+            "Al, ata nal al.",
+            "Ali ile al.",
+            "Nail ile al.",
+            "Ala ata nal al.",
+            "Rana terlik al.",
+            "Eren konuk ol.",
+            "Erol erken kalk.",
+            "Kara toka tak.",
+            "Trene atla.",
+            "Kareli etek al.",
+            "Erik ile nar al.",
+            "Erkan nereli?",
+            "O nar kurtlu.",
+            "Nur onu kurtar.",
+            "Onur inekleri otlat.",
+            "Nurten renkli korkuluk al.",
+            "Taner, o roka ile narlar kurtlu.",
+            "Erol trene atlar.",
+            "Rana keke nar, erik, kakao at.",
+            "Onur kurttan korkar.",
+            "Nurten kalk, onu kurtar.",
+            "Eren korktu.",
+            "Eren kurttan korktu.",
+            "Onur onu kurtar.",
+            "Onu kurttan kurtar.",
+            "Onur, Eren'i koru.",
+            "Rana erken kalk.",
+            "Renkli etek al.",
+            "Renkli terlik al.",
+            "İki kilo erik tart.",
+            "İri iri erikler al.",
+            "At ile inekleri otlat.",
+            "Onur ile Eren erken kalkar.",
+            "Rana iki kareli etek al.",
+            "Erol renkli tekne kiralık.",
+            "Turan tarlalara iri roka ekti.",
+            "Nur renkli koltukta otur.",
+            "Ertan iki renkli lale alır.",
+            "İlker tekerlek al tak.",
+            "Eren Nur'u erken ara.",
+            "Eren tarlana roka ek.",
+            "Rana iki kilo nar al.",
+            "Nur ninene renkli terlik al.",
+            "Erkan renkli kartlar oku.",
+            "Nur renkli raket kullan.",
+            "Eren iki iri tren al.",
+            "Kenan iki iri kale kur.",
+            "Rana lila renkli iri toka tak.",
+            "Onur tarak al.",
+            "Erol anneni ara.",
+            "Rana nar tart.",
+            "Nur erken kalk.",
+            "Taner karneni al.",
+            "Erik ile nar tart.",
+            "Erik kilo on lira.",
+            "Erkan roka ek.",
+            "Onur onu ara.",
+            "Nur tekrar et.",
+            "Erol terlik al.",
+            "Rana, Nur ile iki tur at.",
+            "Eren Nur'u ara.",
+            "Ertan tekrar tekrar oku.",
+            "Erol erken kalk, konu oku.",
+            "Eren iki renkli lale al.",
+            "Rana tarak ile toka tak."
+        ];
+
+        const SLICE_COLORS = [
+            "#DC2626", "#EA580C", "#D97706", "#059669", "#0284C7",
+            "#2563EB", "#4F46E5", "#7C3AED", "#DB2777"
+        ];
+        const STORAGE_KEY = "maarif_lunapark_carki_v10";
+
+        let state = {
+            allItems: [...new Set([...MAARIF_LETTERS, ...PDF_EXTRACTED_ITEMS])],
+            manualTextItems: [...INITIAL_TEXT_ITEMS],
+            readHistory: [],
+            selectedLetters: [],
+            focusNewLetter: false,
+            lastFocusedLetter: "R",
+            selectedCategory: 2,
+            isUpperCase: false,
+            soundEnabled: true,
+            currentAngle: 0,
+            isSpinning: false,
+            lastWinnerRaw: null
+        };
+
+        // DOM Elemanları
+        const canvas = document.getElementById("wheelCanvas");
+        const ctx = canvas.getContext("2d");
+        const spinBtn = document.getElementById("spinBtn");
+        const wheelPointer = document.getElementById("wheelPointer");
+        const activeFilterSummary = document.getElementById("activeFilterSummary");
+        const letterGridContainer = document.getElementById("letterGridContainer");
+        const groupSelectBtns = document.querySelectorAll(".group-select-btn");
+        const clearLetterFilterBtn = document.getElementById("clearLetterFilterBtn");
+        const selectedLetterText = document.getElementById("selectedLetterText");
+        const categoryTabsContainer = document.getElementById("categoryTabsContainer");
+
+        // Seçenekler Menüsü DOM Elemanları
+        const optionsDropdownWrapper = document.getElementById("optionsDropdownWrapper");
+        const optionsBtn = document.getElementById("optionsBtn");
+        const optionsMenu = document.getElementById("optionsMenu");
+        const optionsActiveDot = document.getElementById("optionsActiveDot");
+        const focusNewLetterBtn = document.getElementById("focusNewLetterBtn");
+        const focusNewLetterSub = document.getElementById("focusNewLetterSub");
+        const focusNewLetterBadge = document.getElementById("focusNewLetterBadge");
+
+        const toggleCaseBtn = document.getElementById("toggleCaseBtn");
+        const caseBtnText = document.getElementById("caseBtnText");
+        const toggleSoundBtn = document.getElementById("toggleSoundBtn");
+        const soundIcon = document.getElementById("soundIcon");
+        const fullscreenBtn = document.getElementById("fullscreenBtn");
+        const depletedBanner = document.getElementById("depletedBanner");
+        const depletedText = document.getElementById("depletedText");
+        const quickRestoreBtn = document.getElementById("quickRestoreBtn");
+
+        const readHistoryList = document.getElementById("readHistoryList");
+        const readCountBadge = document.getElementById("readCountBadge");
+        const restoreAllReadBtn = document.getElementById("restoreAllReadBtn");
+
+        const resultModal = document.getElementById("resultModal");
+        const winnerCategoryBadge = document.getElementById("winnerCategoryBadge");
+        const winnerTextDisplay = document.getElementById("winnerTextDisplay");
+        const syllableBreakdownBox = document.getElementById("syllableBreakdownBox");
+        const listenBtn = document.getElementById("listenBtn");
+        const syllableBtn = document.getElementById("syllableBtn");
+        const aferinBtn = document.getElementById("aferinBtn");
+        const backToWheelBtn = document.getElementById("backToWheelBtn");
+
+        const manageModal = document.getElementById("manageModal");
+        const openManageModalBtn = document.getElementById("openManageModalBtn");
+        const closeManageModalBtn = document.getElementById("closeManageModalBtn");
+        const doneManageBtn = document.getElementById("doneManageBtn");
+        const newItemsInput = document.getElementById("newItemsInput");
+        const addItemsBtn = document.getElementById("addItemsBtn");
+        const addAsTextBtn = document.getElementById("addAsTextBtn");
+        const addFeedbackMsg = document.getElementById("addFeedbackMsg");
+        const itemsListContainer = document.getElementById("itemsListContainer");
+        const modalItemCount = document.getElementById("modalItemCount");
+        const resetToDocsBtn = document.getElementById("resetToDocsBtn");
+        const resetToLettersBtn = document.getElementById("resetToLettersBtn");
+        const clearAllBtn = document.getElementById("clearAllBtn");
+
+        let feedbackTimeoutId = null;
+
+        // =====================================================================
+        // 2. LUNAPARK AMPULLERİNİ OLUŞTURMA
+        // =====================================================================
+        function buildCarnivalBulbs() {
+            const container = document.getElementById("carnivalBulbsContainer");
+            container.innerHTML = "";
+            const bulbCount = 24;
+            for (let i = 0; i < bulbCount; i++) {
+                const angle = (i / bulbCount) * 360;
+                const bulb = document.createElement("div");
+                bulb.className = `absolute w-2.5 h-2.5 rounded-full bg-amber-100 shadow-[0_0_8px_#fde047] ${i % 2 === 0 ? "bulb-even" : "bulb-odd"}`;
+                const rad = (angle * Math.PI) / 180;
+                const x = 50 + 48.3 * Math.cos(rad);
+                const y = 50 + 48.3 * Math.sin(rad);
+                bulb.style.left = `${x}%`;
+                bulb.style.top = `${y}%`;
+                bulb.style.transform = "translate(-50%, -50%)";
+                container.appendChild(bulb);
+            }
+        }
+
+        // =====================================================================
+        // 3. SES EFEKTLERİ VE TÜRKÇE SESLİ OKUMA
+        // =====================================================================
+        let audioCtx = null;
+
+        function initAudio() {
+            if (!audioCtx) {
+                const AudioContext = window.AudioContext || window.webkitAudioContext;
+                audioCtx = new AudioContext();
+            }
+            if (audioCtx.state === "suspended") audioCtx.resume();
+        }
+
+        function playTickSound() {
+            if (!state.soundEnabled) return;
+            try {
+                initAudio();
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = "triangle";
+                osc.frequency.setValueAtTime(560, audioCtx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(150, audioCtx.currentTime + 0.04);
+                gain.gain.setValueAtTime(0.22, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.04);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.045);
+            } catch (e) {}
+        }
+
+        function playWinSound() {
+            if (!state.soundEnabled) return;
+            try {
+                initAudio();
+                const notes = [523.25, 659.25, 783.99, 1046.50];
+                notes.forEach((freq, idx) => {
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    const start = audioCtx.currentTime + idx * 0.085;
+                    const dur = idx === 3 ? 0.42 : 0.14;
+                    osc.type = "sine";
+                    osc.frequency.setValueAtTime(freq, start);
+                    gain.gain.setValueAtTime(0.01, start);
+                    gain.gain.linearRampToValueAtTime(0.25, start + 0.02);
+                    gain.gain.exponentialRampToValueAtTime(0.001, start + dur);
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(start);
+                    osc.stop(start + dur);
+                });
+            } catch (e) {}
+        }
+
+        function speakTurkish(text) {
+            if (!("speechSynthesis" in window)) return;
+            window.speechSynthesis.cancel();
+            const utterance = new SpeechSynthesisUtterance(text.toLocaleLowerCase("tr-TR"));
+            utterance.lang = "tr-TR";
+            utterance.rate = 0.82;
+            utterance.pitch = 1.05;
+            window.speechSynthesis.speak(utterance);
+        }
+
+        function splitTurkishSyllables(word) {
+            const vowels = "aeıioöuüAEIİOÖUÜ";
+            const clean = word.trim();
+            if (clean.includes(" ")) {
+                return clean.split(/\s+/).flatMap(w => splitTurkishSyllables(w));
+            }
+            const chars = Array.from(clean);
+            const vowelIndices = [];
+            chars.forEach((ch, idx) => {
+                if (vowels.includes(ch)) vowelIndices.push(idx);
+            });
+
+            if (vowelIndices.length <= 1) return [clean];
+
+            const syllables = [];
+            let start = 0;
+
+            for (let i = 0; i < vowelIndices.length - 1; i++) {
+                const v1 = vowelIndices[i];
+                const v2 = vowelIndices[i + 1];
+                const consonantsBetween = v2 - v1 - 1;
+
+                let splitIndex;
+                if (consonantsBetween === 0) {
+                    splitIndex = v2;
+                } else if (consonantsBetween === 1) {
+                    splitIndex = v1 + 1;
+                } else if (consonantsBetween === 2) {
+                    splitIndex = v1 + 2;
+                } else {
+                    splitIndex = v2 - 1;
+                }
+
+                syllables.push(chars.slice(start, splitIndex).join(""));
+                start = splitIndex;
+            }
+            syllables.push(chars.slice(start).join(""));
+            return syllables;
+        }
+
+        // =====================================================================
+        // 4. FİLTRELEME, YENİ HARFE AĞIRLIK VE KATEGORİZASYON MANTIĞI
+        // =====================================================================
+        function getTargetNewLetter() {
+            if (state.selectedLetters && state.selectedLetters.length > 0) {
+                if (state.lastFocusedLetter && state.selectedLetters.includes(state.lastFocusedLetter)) {
+                    return state.lastFocusedLetter;
+                }
+                const sorted = [...state.selectedLetters].sort(
+                    (a, b) => MAARIF_LETTERS.indexOf(a) - MAARIF_LETTERS.indexOf(b)
+                );
+                return sorted[sorted.length - 1];
+            }
+            return state.lastFocusedLetter || "R";
+        }
+
+        function formatTurkishText(text) {
+            const trimmed = text.trim();
+            if (!trimmed) return "";
+
+            if (state.isUpperCase) {
+                return trimmed.toLocaleUpperCase("tr-TR");
+            }
+
+            if (Array.from(trimmed).length === 1) {
+                return trimmed.toLocaleLowerCase("tr-TR");
+            }
+
+            const isSentence = isTextCategory(trimmed) || /[.!?]$/.test(trimmed);
+
+            const words = trimmed.split(/(\s+)/);
+            const formattedWords = words.map((part, idx) => {
+                if (/^\s+$/.test(part)) return part;
+
+                const match = part.match(/^([^\p{L}]*)([\p{L}]+)((?:['’][\p{L}]+)?[^\p{L}]*)$/u);
+                if (!match) return part.toLocaleLowerCase("tr-TR");
+
+                const [, prefix, coreWord, suffix] = match;
+                const capitalizedCore =
+                    coreWord.charAt(0).toLocaleUpperCase("tr-TR") +
+                    coreWord.slice(1).toLocaleLowerCase("tr-TR");
+
+                if (PROPER_NOUNS.has(capitalizedCore) || (isSentence && idx === 0)) {
+                    return prefix + capitalizedCore + suffix.toLocaleLowerCase("tr-TR");
+                }
+
+                return prefix + coreWord.toLocaleLowerCase("tr-TR") + suffix.toLocaleLowerCase("tr-TR");
+            });
+
+            return formattedWords.join("");
+        }
+
+        function getLetterCount(item) {
+            const lettersOnly = item.trim().replace(/[^a-zA-ZçğıöşüÇĞİÖŞÜ]/g, "");
+            return Array.from(lettersOnly).length;
+        }
+
+        function getWordCount(item) {
+            return item.trim().split(/\s+/).filter(Boolean).length;
+        }
+
+        function isTextCategory(item) {
+            return state.manualTextItems.includes(item) || getWordCount(item) >= 3 || /[.!?]$/.test(item.trim());
+        }
+
+        function getItemCategoryKey(item) {
+            if (isTextCategory(item)) {
+                return `TEXT_${getWordCount(item)}`;
+            }
+            return getLetterCount(item);
+        }
+
+        function isTextCategoryKey(catKey) {
+            return typeof catKey === "string" && catKey.startsWith("TEXT_");
+        }
+
+        function getCategoryLabel(catKey) {
+            if (catKey === "ALL") return "Tümü";
+            if (isTextCategoryKey(catKey)) {
+                const wCount = catKey.replace("TEXT_", "");
+                return `Metin (${wCount} Kelimeli)`;
+            }
+            return `${catKey} Harfli`;
+        }
+
+        function getCurriculumOrderScore(item) {
+            const chars = Array.from(item.toLocaleUpperCase("tr-TR"));
+            let maxLetterIdx = -1;
+            let sumLetterIdx = 0;
+
+            chars.forEach(ch => {
+                const idx = MAARIF_LETTERS.indexOf(ch);
+                if (idx !== -1) {
+                    if (idx > maxLetterIdx) maxLetterIdx = idx;
+                    sumLetterIdx += idx;
+                }
+            });
+
+            return maxLetterIdx * 1000 + sumLetterIdx;
+        }
+
+        function matchesLetterFilter(item) {
+            const itemLetters = Array.from(item.toLocaleLowerCase("tr-TR")).filter(ch =>
+                MAARIF_LETTERS.some(ml => ml.toLocaleLowerCase("tr-TR") === ch)
+            );
+
+            if (itemLetters.length === 0) return false;
+
+            if (state.selectedLetters && state.selectedLetters.length > 0) {
+                const allowedSet = new Set(
+                    state.selectedLetters.map(l => l.toLocaleLowerCase("tr-TR"))
+                );
+                if (!itemLetters.every(ch => allowedSet.has(ch))) {
+                    return false;
+                }
+            }
+
+            if (state.focusNewLetter) {
+                const targetLower = getTargetNewLetter().toLocaleLowerCase("tr-TR");
+                if (!itemLetters.includes(targetLower)) {
+                    return false;
+                }
+            }
+
+            return true;
+        }
+
+        function getLetterFilteredAvailableItems() {
+            const readCounts = {};
+            state.readHistory.forEach(w => {
+                readCounts[w] = (readCounts[w] || 0) + 1;
+            });
+
+            return state.allItems
+                .filter(item => {
+                    if (readCounts[item] > 0) {
+                        readCounts[item]--;
+                        return false;
+                    }
+                    return matchesLetterFilter(item);
+                })
+                .sort((a, b) => getCurriculumOrderScore(a) - getCurriculumOrderScore(b));
+        }
+
+        function getAvailableCategories() {
+            const matchingAll = state.allItems.filter(matchesLetterFilter);
+            const numericCats = new Set();
+            const textWordCounts = new Set();
+
+            matchingAll.forEach(item => {
+                const key = getItemCategoryKey(item);
+                if (isTextCategoryKey(key)) {
+                    const wCount = Number(key.replace("TEXT_", ""));
+                    if (wCount > 0) textWordCounts.add(wCount);
+                } else if (typeof key === "number" && key > 0) {
+                    numericCats.add(key);
+                }
+            });
+
+            const sortedNumeric = Array.from(numericCats).sort((a, b) => a - b);
+            const sortedText = Array.from(textWordCounts)
+                .sort((a, b) => a - b)
+                .map(wc => `TEXT_${wc}`);
+
+            return [...sortedNumeric, ...sortedText];
+        }
+
+        function getActiveWheelItems() {
+            const pool = getLetterFilteredAvailableItems();
+            if (state.selectedCategory === "ALL") return pool;
+            return pool.filter(item => getItemCategoryKey(item) === state.selectedCategory);
+        }
+
+        function saveState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify({
+                    allItems: state.allItems,
+                    manualTextItems: state.manualTextItems,
+                    readHistory: state.readHistory,
+                    selectedLetters: state.selectedLetters,
+                    focusNewLetter: state.focusNewLetter,
+                    lastFocusedLetter: state.lastFocusedLetter,
+                    selectedCategory: state.selectedCategory,
+                    isUpperCase: state.isUpperCase,
+                    soundEnabled: state.soundEnabled
+                }));
+            } catch (e) {}
+        }
+
+        function loadState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                    const p = JSON.parse(raw);
+                    if (Array.isArray(p.allItems)) state.allItems = p.allItems;
+                    if (Array.isArray(p.manualTextItems)) state.manualTextItems = p.manualTextItems;
+                    if (Array.isArray(p.readHistory)) state.readHistory = p.readHistory;
+                    if (Array.isArray(p.selectedLetters)) state.selectedLetters = p.selectedLetters;
+                    if (typeof p.focusNewLetter === "boolean") state.focusNewLetter = p.focusNewLetter;
+                    if (typeof p.lastFocusedLetter === "string") state.lastFocusedLetter = p.lastFocusedLetter;
+                    if (p.selectedCategory !== undefined) state.selectedCategory = p.selectedCategory;
+                    if (typeof p.isUpperCase === "boolean") state.isUpperCase = p.isUpperCase;
+                    if (typeof p.soundEnabled === "boolean") state.soundEnabled = p.soundEnabled;
+                }
+            } catch (e) {}
+        }
+
+        // =====================================================================
+        // 5. RESPONSIVE CANVAS VE LUNAPARK ÇARKI ÇİZİMİ
+        // =====================================================================
+        function resizeCanvas() {
+            const headerH = document.querySelector("header").offsetHeight || 68;
+            const footerH = document.querySelector("footer").offsetHeight || 32;
+            const isDesktop = window.innerWidth >= 1024;
+            const maxH = isDesktop ? window.innerHeight - headerH - footerH - 95 : window.innerHeight * 0.48;
+            const maxW = isDesktop ? window.innerWidth * 0.44 : window.innerWidth - 56;
+
+            const size = Math.max(250, Math.min(maxW, maxH, 520));
+            const dpr = window.devicePixelRatio || 1;
+
+            canvas.style.width = `${size}px`;
+            canvas.style.height = `${size}px`;
+            canvas.width = size * dpr;
+            canvas.height = size * dpr;
+
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            drawWheel();
+        }
+
+        function drawWheel() {
+            const size = parseFloat(canvas.style.width) || 380;
+            const center = size / 2;
+            const radius = center - 3;
+            const activeItems = getActiveWheelItems();
+
+            ctx.clearRect(0, 0, size, size);
+            const count = activeItems.length;
+
+            if (count === 0) {
+                ctx.beginPath();
+                ctx.arc(center, center, radius, 0, Math.PI * 2);
+                ctx.fillStyle = "#FEF3C7";
+                ctx.fill();
+                ctx.fillStyle = "#78350F";
+                ctx.font = "700 18px 'TTKB Dik Temel Abece', 'Andika', sans-serif";
+                ctx.textAlign = "center";
+                ctx.textBaseline = "middle";
+                ctx.fillText("Bu seçimde öğe kalmadı", center, center - 72);
+                return;
+            }
+
+            const sliceAngle = (Math.PI * 2) / count;
+
+            for (let i = 0; i < count; i++) {
+                const startAngle = state.currentAngle + i * sliceAngle;
+                const endAngle = startAngle + sliceAngle;
+
+                let colorIndex = i % SLICE_COLORS.length;
+                if (i === count - 1 && count > 1 && colorIndex === 0) colorIndex = 2;
+
+                ctx.beginPath();
+                ctx.moveTo(center, center);
+                ctx.arc(center, center, radius, startAngle, endAngle);
+                ctx.closePath();
+                ctx.fillStyle = SLICE_COLORS[colorIndex];
+                ctx.fill();
+
+                ctx.lineWidth = count > 22 ? 2 : 3;
+                ctx.strokeStyle = "#FFFFFF";
+                ctx.stroke();
+
+                const label = formatTurkishText(activeItems[i]);
+                ctx.save();
+                ctx.translate(center, center);
+                ctx.rotate(startAngle + sliceAngle / 2);
+
+                ctx.textAlign = "right";
+                ctx.textBaseline = "middle";
+
+                let baseFont = count <= 6 ? 40 : count <= 12 ? 32 : count <= 20 ? 25 : 20;
+                if (size < 330) baseFont *= 0.8;
+                if (label.length > 4) baseFont *= 0.80;
+                if (label.length > 9) baseFont *= 0.72;
+
+                const finalFontSize = Math.max(13, Math.round(baseFont));
+                ctx.font = `700 ${finalFontSize}px 'TTKB Dik Temel Abece', 'Andika', sans-serif`;
+
+                const textOuterR = radius - (size * 0.055);
+                const maxW = radius * 0.64;
+
+                ctx.lineJoin = "round";
+                ctx.lineWidth = Math.max(3, Math.round(finalFontSize * 0.14));
+                ctx.strokeStyle = "rgba(15, 23, 42, 0.55)";
+                ctx.strokeText(label, textOuterR, 0, maxW);
+
+                ctx.fillStyle = "#FFFFFF";
+                ctx.fillText(label, textOuterR, 0, maxW);
+                ctx.restore();
+            }
+
+            for (let i = 0; i < count; i++) {
+                const angle = state.currentAngle + i * sliceAngle;
+                const pinX = center + Math.cos(angle) * (radius - 6);
+                const pinY = center + Math.sin(angle) * (radius - 6);
+
+                ctx.beginPath();
+                ctx.arc(pinX, pinY, 3.2, 0, Math.PI * 2);
+                ctx.fillStyle = "#FEF08A";
+                ctx.fill();
+                ctx.lineWidth = 1;
+                ctx.strokeStyle = "#92400E";
+                ctx.stroke();
+            }
+        }
+
+        // =====================================================================
+        // 6. ÇARK DÖNDÜRME VE PARMAKLA SAVURMA
+        // =====================================================================
+        function getSelectedIndex(angleVal, itemCount) {
+            if (itemCount === 0) return -1;
+            const sliceAngle = (Math.PI * 2) / itemCount;
+            const pointerAngle = (3 * Math.PI) / 2;
+            const norm = ((angleVal % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
+            const rel = ((pointerAngle - norm) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2);
+            return Math.floor(rel / sliceAngle) % itemCount;
+        }
+
+        function spinWheel(velocityBoost = 1) {
+            const activeItems = getActiveWheelItems();
+            if (state.isSpinning || activeItems.length === 0) return;
+
+            initAudio();
+            state.isSpinning = true;
+            spinBtn.disabled = true;
+
+            const startOuter = state.currentAngle;
+            const extraSpins = (5 + Math.random() * 4) * Math.PI * 2 * Math.max(0.8, Math.min(1.5, velocityBoost));
+            const totalOuter = extraSpins + Math.random() * Math.PI * 2;
+            const duration = 4000 + Math.random() * 700;
+
+            const startTime = performance.now();
+            let lastSlice = getSelectedIndex(state.currentAngle, activeItems.length);
+
+            function animate(now) {
+                const elapsed = now - startTime;
+                const progress = Math.min(elapsed / duration, 1);
+                const easeOut = 1 - Math.pow(1 - progress, 4.2);
+
+                state.currentAngle = startOuter + totalOuter * easeOut;
+
+                drawWheel();
+
+                const currSlice = getSelectedIndex(state.currentAngle, activeItems.length);
+                if (currSlice !== lastSlice) {
+                    lastSlice = currSlice;
+                    playTickSound();
+                    wheelPointer.classList.remove("pointer-animate");
+                    void wheelPointer.offsetWidth;
+                    wheelPointer.classList.add("pointer-animate");
+                }
+
+                if (progress < 1) {
+                    requestAnimationFrame(animate);
+                } else {
+                    state.isSpinning = false;
+                    spinBtn.disabled = getActiveWheelItems().length === 0;
+                    handleSpinComplete();
+                }
+            }
+
+            requestAnimationFrame(animate);
+        }
+
+        function handleSpinComplete() {
+            const activeItems = getActiveWheelItems();
+            const winnerIdx = getSelectedIndex(state.currentAngle, activeItems.length);
+            if (winnerIdx === -1 || !activeItems[winnerIdx]) return;
+
+            const winnerRaw = activeItems[winnerIdx];
+            state.lastWinnerRaw = winnerRaw;
+
+            playWinSound();
+
+            if (typeof confetti === "function") {
+                confetti({
+                    particleCount: 70,
+                    spread: 65,
+                    origin: { y: 0.6 },
+                    colors: SLICE_COLORS
+                });
+            }
+
+            const formatted = formatTurkishText(winnerRaw);
+            winnerCategoryBadge.textContent = getCategoryLabel(getItemCategoryKey(winnerRaw));
+            winnerTextDisplay.textContent = formatted;
+            syllableBreakdownBox.classList.add("hidden");
+            syllableBreakdownBox.innerHTML = "";
+
+            if (formatted.length <= 2) {
+                winnerTextDisplay.style.fontSize = "clamp(5.5rem, 15vw, 9.5rem)";
+            } else if (formatted.length <= 6) {
+                winnerTextDisplay.style.fontSize = "clamp(4.2rem, 11vw, 7.2rem)";
+            } else {
+                winnerTextDisplay.style.fontSize = "clamp(2.5rem, 8vw, 4.8rem)";
+            }
+
+            resultModal.classList.remove("hidden");
+            resultModal.classList.add("flex");
+        }
+
+        let dragStartAngle = null;
+        let dragStartTime = 0;
+        let hasDragged = false;
+
+        function getPointerAngle(clientX, clientY) {
+            const rect = canvas.getBoundingClientRect();
+            const cx = rect.left + rect.width / 2;
+            const cy = rect.top + rect.height / 2;
+            return Math.atan2(clientY - cy, clientX - cx);
+        }
+
+        canvas.addEventListener("pointerdown", (e) => {
+            if (state.isSpinning) return;
+            dragStartAngle = getPointerAngle(e.clientX, e.clientY) - state.currentAngle;
+            dragStartTime = performance.now();
+            hasDragged = false;
+            canvas.setPointerCapture(e.pointerId);
+        });
+
+        canvas.addEventListener("pointermove", (e) => {
+            if (dragStartAngle === null || state.isSpinning) return;
+            const currentPtrAngle = getPointerAngle(e.clientX, e.clientY);
+            state.currentAngle = currentPtrAngle - dragStartAngle;
+            hasDragged = true;
+            drawWheel();
+        });
+
+        canvas.addEventListener("pointerup", (e) => {
+            if (dragStartAngle === null) return;
+            const elapsed = performance.now() - dragStartTime;
+            dragStartAngle = null;
+            if (hasDragged && elapsed < 450) {
+                spinWheel(1.15);
+            } else if (!hasDragged) {
+                spinWheel(1);
+            }
+        });
+
+        // =====================================================================
+        // 7. HARF SEÇİM TAHTASI, KATEGORİ SEKMELERİ VE OKUDUKLARIMIZ PANELİ
+        // =====================================================================
+        function ensureValidSelectedCategory() {
+            const availCats = getAvailableCategories();
+            if (availCats.length > 0 && state.selectedCategory !== "ALL" && !availCats.includes(state.selectedCategory)) {
+                state.selectedCategory = availCats.includes(2) ? 2 : availCats[0];
+            }
+        }
+
+        function renderLetterBoard() {
+            letterGridContainer.innerHTML = "";
+            const targetNewChar = getTargetNewLetter();
+
+            MAARIF_LETTERS.forEach((letter, idx) => {
+                const btn = document.createElement("button");
+                btn.type = "button";
+                const isSelected = state.selectedLetters.includes(letter);
+                const isFocusedLetter = state.focusNewLetter && letter === targetNewChar;
+                const displayChar = formatTurkishText(letter);
+                const orderNum = idx + 1;
+
+                btn.className = isSelected
+                    ? "relative py-2 px-1 rounded-xl font-display font-bold text-lg sm:text-xl bg-gradient-to-b from-rose-600 to-red-700 text-white shadow-md scale-105 border-2 border-amber-300 transition cursor-pointer"
+                    : isFocusedLetter
+                        ? "relative py-2 px-1 rounded-xl font-display font-bold text-lg sm:text-xl bg-rose-100 text-rose-950 border-2 border-rose-500 shadow-sm transition cursor-pointer"
+                        : "relative py-2 px-1 rounded-xl font-display font-bold text-lg sm:text-xl bg-amber-50 hover:bg-amber-100 text-slate-950 border-2 border-amber-300 hover:border-amber-500 transition cursor-pointer";
+
+                btn.innerHTML = `
+                    <span class="block text-[10px] font-bold leading-none mb-0.5 ${isSelected ? "text-amber-200" : "text-slate-500"}">
+                        ${orderNum}.
+                    </span>
+                    <span>${displayChar}</span>
+                `;
+
+                btn.onclick = () => {
+                    if (state.isSpinning) return;
+                    const pos = state.selectedLetters.indexOf(letter);
+                    if (pos > -1) {
+                        state.selectedLetters.splice(pos, 1);
+                        if (state.lastFocusedLetter === letter) {
+                            const sorted = [...state.selectedLetters].sort(
+                                (a, b) => MAARIF_LETTERS.indexOf(a) - MAARIF_LETTERS.indexOf(b)
+                            );
+                            state.lastFocusedLetter = sorted.length > 0 ? sorted[sorted.length - 1] : "R";
+                        }
+                    } else {
+                        state.selectedLetters.push(letter);
+                        state.selectedLetters.sort((a, b) => MAARIF_LETTERS.indexOf(a) - MAARIF_LETTERS.indexOf(b));
+                        state.lastFocusedLetter = letter;
+                    }
+
+                    ensureValidSelectedCategory();
+                    saveState();
+                    updateUI();
+                };
+
+                letterGridContainer.appendChild(btn);
+            });
+
+            const totalMatches = state.allItems.filter(matchesLetterFilter).length;
+            const formattedTarget = formatTurkishText(targetNewChar);
+
+            if (state.selectedLetters.length > 0) {
+                clearLetterFilterBtn.classList.remove("hidden");
+                const formattedLetters = state.selectedLetters.map(l => formatTurkishText(l)).join(", ");
+                const focusNote = state.focusNewLetter
+                    ? `<br/><span class="text-rose-700">🎯 Yalnız <strong>"${formattedTarget}"</strong> harfi içerenler</span>`
+                    : "";
+                selectedLetterText.innerHTML = `
+                    Seçili Harfler: <span class="text-rose-600">${formattedLetters}</span>${focusNote}<br/>
+                    <strong>${totalMatches}</strong> öğe eşleşti.
+                `;
+            } else if (state.focusNewLetter) {
+                clearLetterFilterBtn.classList.add("hidden");
+                selectedLetterText.innerHTML = `
+                    🎯 Yalnız <strong class="text-rose-600">"${formattedTarget}"</strong> harfi içeren <strong>${totalMatches}</strong> öğe gösteriliyor.
+                `;
+            } else {
+                clearLetterFilterBtn.classList.add("hidden");
+                selectedLetterText.textContent = "Birden fazla harf seçin veya tüm harflerle çevirin.";
+            }
+        }
+
+        function renderCategoryTabs() {
+            categoryTabsContainer.innerHTML = "";
+            const categories = getAvailableCategories();
+            const availablePool = getLetterFilteredAvailableItems();
+            const matchingAll = state.allItems.filter(matchesLetterFilter);
+
+            if (state.selectedCategory !== "ALL" && !categories.includes(state.selectedCategory)) {
+                state.selectedCategory = categories.length > 0 ? categories[0] : "ALL";
+            }
+
+            categories.forEach(catKey => {
+                const activeCount = availablePool.filter(item => getItemCategoryKey(item) === catKey).length;
+                const totalCount = matchingAll.filter(item => getItemCategoryKey(item) === catKey).length;
+                categoryTabsContainer.appendChild(
+                    createCategoryTabButton(catKey, getCategoryLabel(catKey), activeCount, totalCount)
+                );
+            });
+
+            if (categories.length > 1) {
+                categoryTabsContainer.appendChild(
+                    createCategoryTabButton("ALL", "Tümü", availablePool.length, matchingAll.length)
+                );
+            }
+        }
+
+        function createCategoryTabButton(catKey, label, activeCount, totalCount) {
+            const isSelected = state.selectedCategory === catKey;
+            const isTextTab = isTextCategoryKey(catKey);
+            const btn = document.createElement("button");
+            btn.type = "button";
+
+            btn.className = isSelected
+                ? `flex items-center gap-1.5 px-4 py-1.5 rounded-full font-bold text-sm sm:text-base ${isTextTab ? "bg-purple-700 border-purple-900" : "bg-rose-600 border-rose-800"} text-white shadow-md scale-105 transition cursor-pointer border-2`
+                : `flex items-center gap-1.5 px-3.5 py-1.5 rounded-full font-bold text-sm sm:text-base ${isTextTab ? "bg-purple-50 text-purple-950 border-purple-300 hover:bg-purple-100" : "bg-white text-slate-900 border-amber-400 hover:bg-amber-50"} shadow-xs transition cursor-pointer border-2`;
+
+            const countBadge = activeCount === totalCount ? `${activeCount}` : `${activeCount}/${totalCount}`;
+            btn.innerHTML = `
+                <span>${label}</span>
+                <span class="px-2 py-0.5 text-xs rounded-full ${isSelected ? "bg-white/25 text-white" : "bg-slate-200 text-slate-800"}">
+                    ${countBadge}
+                </span>
+            `;
+
+            btn.onclick = () => {
+                if (state.isSpinning) return;
+                state.selectedCategory = catKey;
+                saveState();
+                updateUI();
+            };
+
+            return btn;
+        }
+
+        function renderReadHistory() {
+            readCountBadge.textContent = state.readHistory.length;
+
+            if (state.readHistory.length === 0) {
+                restoreAllReadBtn.classList.add("hidden");
+                readHistoryList.innerHTML = `
+                    <span class="text-xs font-bold text-slate-400 m-auto text-center py-6">
+                        Okunan öğeler "Aferin!" denildiğinde burada toplanır.
+                    </span>
+                `;
+                return;
+            }
+
+            restoreAllReadBtn.classList.remove("hidden");
+            readHistoryList.innerHTML = "";
+
+            state.readHistory.forEach((item, idx) => {
+                const badge = document.createElement("button");
+                badge.type = "button";
+                badge.className = "group flex items-center gap-1 px-3 py-1.5 bg-white hover:bg-rose-50 text-emerald-950 hover:text-rose-800 font-bold text-sm sm:text-base rounded-xl border-2 border-emerald-300 hover:border-rose-400 shadow-2xs transition cursor-pointer";
+                badge.title = "Tıklayarak çarka geri gönder";
+                badge.innerHTML = `
+                    <span>✓ ${formatTurkishText(item)}</span>
+                    <span class="text-xs opacity-60 group-hover:opacity-100">↺</span>
+                `;
+                badge.onclick = () => {
+                    state.readHistory.splice(idx, 1);
+                    saveState();
+                    updateUI();
+                };
+                readHistoryList.appendChild(badge);
+            });
+        }
+
+        function updateUI() {
+            const targetNewChar = formatTurkishText(getTargetNewLetter());
+
+            // Seçenekler butonu ve "Yeni Harfe Ağırlık" alt tuşu durumu
+            if (state.focusNewLetter) {
+                optionsBtn.className = "flex items-center gap-1.5 px-3.5 py-2 rounded-xl font-bold text-sm sm:text-base border-2 transition cursor-pointer bg-rose-600 text-white border-rose-800 shadow-sm";
+                optionsActiveDot.classList.remove("hidden");
+
+                focusNewLetterBtn.className = "w-full flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl font-bold text-sm transition cursor-pointer bg-rose-600 text-white border-2 border-rose-800 shadow-sm text-left";
+                focusNewLetterSub.className = "text-xs font-normal text-rose-100 mt-0.5";
+                focusNewLetterBadge.className = "px-2 py-0.5 rounded-lg text-xs font-extrabold bg-white text-rose-700 shrink-0";
+                focusNewLetterBadge.textContent = "Açık";
+            } else {
+                optionsBtn.className = "flex items-center gap-1.5 px-3.5 py-2 rounded-xl font-bold text-sm sm:text-base border-2 transition cursor-pointer bg-slate-100 text-slate-900 border-slate-300 hover:bg-slate-200";
+                optionsActiveDot.classList.add("hidden");
+
+                focusNewLetterBtn.className = "w-full flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl font-bold text-sm transition cursor-pointer bg-amber-50 hover:bg-amber-100 text-slate-900 border-2 border-amber-300 text-left";
+                focusNewLetterSub.className = "text-xs font-normal text-slate-600 mt-0.5";
+                focusNewLetterBadge.className = "px-2 py-0.5 rounded-lg text-xs font-extrabold bg-slate-200 text-slate-700 shrink-0";
+                focusNewLetterBadge.textContent = "Kapalı";
+            }
+            focusNewLetterSub.textContent = `Yalnız "${targetNewChar}" harfi içerenler`;
+
+            renderLetterBoard();
+            renderCategoryTabs();
+            renderReadHistory();
+
+            const activeItems = getActiveWheelItems();
+            const count = activeItems.length;
+            const catLabel = getCategoryLabel(state.selectedCategory);
+            const letterPart = state.selectedLetters.length > 0
+                ? `[${state.selectedLetters.map(l => formatTurkishText(l)).join("-")}] Harfleri • `
+                : "Tüm Harfler • ";
+            const focusPart = state.focusNewLetter ? `Yalnız "${targetNewChar}" • ` : "";
+
+            activeFilterSummary.textContent = `${letterPart}${focusPart}${catLabel} (${count} Öğe)`;
+            modalItemCount.textContent = state.allItems.length;
+            caseBtnText.textContent = state.isUpperCase ? "BÜYÜK" : "küçük";
+
+            soundIcon.setAttribute("data-lucide", state.soundEnabled ? "volume-2" : "volume-x");
+            soundIcon.setAttribute("class", state.soundEnabled ? "w-5 h-5 text-indigo-700" : "w-5 h-5 text-rose-500");
+
+            if (typeof lucide !== "undefined") {
+                lucide.createIcons();
+            }
+
+            spinBtn.disabled = count === 0;
+
+            if (count === 0) {
+                depletedBanner.classList.remove("hidden");
+                depletedText.textContent = state.allItems.length === 0
+                    ? "Çarkta hiç öğe yok! Kelime/Metin ekleyin."
+                    : "Bu gruptaki tüm öğeler okundu!";
+            } else {
+                depletedBanner.classList.add("hidden");
+            }
+
+            renderManageList();
+            drawWheel();
+        }
+
+        function renderManageList() {
+            itemsListContainer.innerHTML = "";
+
+            if (state.allItems.length === 0) {
+                itemsListContainer.innerHTML = `
+                    <div class="w-full text-center py-8 bg-slate-50 rounded-2xl border border-slate-200 text-slate-400 font-bold text-sm">
+                        Çark şu an boş. Yukarıdaki kutudan kendi kelime, hece veya metinlerinizi ekleyebilirsiniz.
+                    </div>
+                `;
+                return;
+            }
+
+            const numericCats = new Set();
+            const textWordCounts = new Set();
+            state.allItems.forEach(it => {
+                const k = getItemCategoryKey(it);
+                if (isTextCategoryKey(k)) {
+                    const wCount = Number(k.replace("TEXT_", ""));
+                    if (wCount > 0) textWordCounts.add(wCount);
+                } else {
+                    numericCats.add(k);
+                }
+            });
+            const allCats = [
+                ...Array.from(numericCats).sort((a, b) => a - b),
+                ...Array.from(textWordCounts).sort((a, b) => a - b).map(wc => `TEXT_${wc}`)
+            ];
+
+            allCats.forEach(catKey => {
+                const groupItems = state.allItems
+                    .map((item, originalIndex) => ({ item, originalIndex }))
+                    .filter(obj => getItemCategoryKey(obj.item) === catKey);
+
+                const isTextGroup = isTextCategoryKey(catKey);
+                const groupBox = document.createElement("div");
+                groupBox.className = isTextGroup
+                    ? "p-3.5 bg-purple-50/70 rounded-2xl border border-purple-200"
+                    : "p-3.5 bg-slate-50 rounded-2xl border border-slate-200";
+
+                const headerDiv = document.createElement("div");
+                headerDiv.className = "flex items-center justify-between mb-2 pb-1.5 border-b border-slate-200";
+                headerDiv.innerHTML = `
+                    <div class="flex items-center gap-2">
+                        <span class="px-2.5 py-0.5 ${isTextGroup ? "bg-purple-600" : "bg-indigo-600"} text-white font-extrabold text-xs rounded-lg">
+                            ${getCategoryLabel(catKey)}
+                        </span>
+                        <span class="text-xs font-bold text-slate-500">(${groupItems.length} öğe)</span>
+                    </div>
+                `;
+
+                const clearCatBtn = document.createElement("button");
+                clearCatBtn.type = "button";
+                clearCatBtn.className = "text-xs font-bold text-rose-600 hover:bg-rose-50 px-2 py-0.5 rounded-lg transition cursor-pointer";
+                clearCatBtn.textContent = "Kategoriyi Sil";
+                clearCatBtn.onclick = () => {
+                    const removedSet = new Set(state.allItems.filter(it => getItemCategoryKey(it) === catKey));
+                    state.allItems = state.allItems.filter(it => !removedSet.has(it));
+                    state.readHistory = state.readHistory.filter(it => !removedSet.has(it));
+                    state.manualTextItems = state.manualTextItems.filter(it => !removedSet.has(it));
+                    saveState();
+                    updateUI();
+                };
+                headerDiv.appendChild(clearCatBtn);
+                groupBox.appendChild(headerDiv);
+
+                const chipsWrap = document.createElement("div");
+                chipsWrap.className = "flex flex-wrap gap-1.5";
+
+                groupItems.forEach(({ item, originalIndex }) => {
+                    const chip = document.createElement("div");
+                    chip.className = "flex items-center gap-1.5 px-2.5 py-1 bg-white border border-slate-200 rounded-xl font-bold text-slate-800 text-xs sm:text-sm";
+                    chip.innerHTML = `<span>${formatTurkishText(item)}</span>`;
+
+                    const delBtn = document.createElement("button");
+                    delBtn.type = "button";
+                    delBtn.className = "text-slate-400 hover:text-rose-600 cursor-pointer font-extrabold";
+                    delBtn.textContent = "×";
+                    delBtn.onclick = () => {
+                        const rem = state.allItems.splice(originalIndex, 1)[0];
+                        state.manualTextItems = state.manualTextItems.filter(t => t !== rem);
+                        saveState();
+                        updateUI();
+                    };
+
+                    chip.appendChild(delBtn);
+                    chipsWrap.appendChild(chip);
+                });
+
+                groupBox.appendChild(chipsWrap);
+                itemsListContainer.appendChild(groupBox);
+            });
+        }
+
+        function showAddFeedback(type, lines) {
+            if (feedbackTimeoutId) {
+                clearTimeout(feedbackTimeoutId);
+                feedbackTimeoutId = null;
+            }
+
+            if (type === "error") {
+                addFeedbackMsg.className = "text-xs sm:text-sm font-bold text-rose-800 mt-2.5 bg-rose-50 px-3.5 py-2.5 rounded-xl border-2 border-rose-300 space-y-1";
+            } else if (type === "warning") {
+                addFeedbackMsg.className = "text-xs sm:text-sm font-bold text-amber-900 mt-2.5 bg-amber-100/90 px-3.5 py-2.5 rounded-xl border-2 border-amber-400 space-y-1";
+            } else {
+                addFeedbackMsg.className = "text-xs sm:text-sm font-bold text-emerald-800 mt-2.5 bg-emerald-50 px-3.5 py-2.5 rounded-xl border-2 border-emerald-300 space-y-1";
+            }
+
+            addFeedbackMsg.innerHTML = lines.map(line => `<div>${line}</div>`).join("");
+            addFeedbackMsg.classList.remove("hidden");
+
+            feedbackTimeoutId = setTimeout(() => {
+                addFeedbackMsg.classList.add("hidden");
+            }, 5000);
+        }
+
+        function handleAddNewItems(forceAsText = false) {
+            const rawVal = newItemsInput.value.trim();
+            if (!rawVal) return;
+
+            const newEntries = forceAsText
+                ? rawVal.split(/\n+/).map(s => s.trim()).filter(s => s.length > 0)
+                : rawVal.split(/[\n;]+/).map(s => s.trim()).filter(s => s.length > 0);
+
+            if (newEntries.length === 0) return;
+
+            // Mevcut öğelerin Türkçe büyük/küçük harf duyarsız kontrol kümesi
+            const existingLowerSet = new Set(
+                state.allItems.map(item => item.trim().toLocaleLowerCase("tr-TR"))
+            );
+
+            const addedItems = [];
+            const duplicateItems = [];
+            const addedCategories = new Set();
+            let lastCat = null;
+
+            newEntries.forEach(entry => {
+                const subItems = (!forceAsText && !/[.!?]$/.test(entry) && entry.includes(","))
+                    ? entry.split(",").map(x => x.trim()).filter(Boolean)
+                    : [entry];
+
+                subItems.forEach(sub => {
+                    let normalized = sub.replace(/\s+/g, " ").trim();
+                    if (!normalized) return;
+
+                    const isSentence = forceAsText || getWordCount(normalized) >= 3 || /[.!?]$/.test(normalized);
+                    if (isSentence) {
+                        normalized = normalized.charAt(0).toLocaleUpperCase("tr-TR") + normalized.slice(1);
+                        if (!/[.!?]$/.test(normalized)) {
+                            normalized += ".";
+                        }
+                    }
+
+                    const compareKey = normalized.toLocaleLowerCase("tr-TR");
+
+                    if (existingLowerSet.has(compareKey)) {
+                        duplicateItems.push(formatTurkishText(normalized));
+                        return;
+                    }
+
+                    existingLowerSet.add(compareKey);
+                    state.allItems.push(normalized);
+                    addedItems.push(normalized);
+
+                    if (forceAsText && !state.manualTextItems.includes(normalized)) {
+                        state.manualTextItems.push(normalized);
+                    }
+
+                    const cKey = getItemCategoryKey(normalized);
+                    addedCategories.add(getCategoryLabel(cKey));
+                    lastCat = cKey;
+                });
+            });
+
+            if (addedItems.length === 0 && duplicateItems.length > 0) {
+                const uniqueDuplicates = [...new Set(duplicateItems)];
+                showAddFeedback("error", [
+                    `⚠️ Bu öğeler zaten listede mevcut olduğu için eklenmedi: <strong>${uniqueDuplicates.join(", ")}</strong>`
+                ]);
+                return;
+            }
+
+            if (addedCategories.size === 1 && lastCat !== null) {
+                state.selectedCategory = lastCat;
+            }
+
+            newItemsInput.value = "";
+            saveState();
+            updateUI();
+
+            if (duplicateItems.length > 0) {
+                const uniqueDuplicates = [...new Set(duplicateItems)];
+                showAddFeedback("warning", [
+                    `✓ <strong>${addedItems.length}</strong> yeni öğe "${Array.from(addedCategories).join(", ")}" kategorisine eklendi.`,
+                    `⚠️ Zaten mevcut olduğu için eklenmeyen tekrarlar: <strong>${uniqueDuplicates.join(", ")}</strong>`
+                ]);
+            } else {
+                showAddFeedback("success", [
+                    `✓ <strong>${addedItems.length}</strong> öğe imla kurallarına uygun şekilde "${Array.from(addedCategories).join(", ")}" kategorisine eklendi!`
+                ]);
+            }
+        }
+
+        // =====================================================================
+        // 8. OLAY DİNLEYİCİLERİ (EVENT LISTENERS)
+        // =====================================================================
+        spinBtn.addEventListener("click", () => spinWheel(1));
+
+        // Seçenekler Açılır Menü Kontrolü
+        optionsBtn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            optionsMenu.classList.toggle("hidden");
+        });
+
+        document.addEventListener("click", (e) => {
+            if (!optionsDropdownWrapper.contains(e.target)) {
+                optionsMenu.classList.add("hidden");
+            }
+        });
+
+        // "Yeni Harfe Ağırlık" Alt Tuşu
+        focusNewLetterBtn.addEventListener("click", () => {
+            if (state.isSpinning) return;
+            state.focusNewLetter = !state.focusNewLetter;
+            ensureValidSelectedCategory();
+            saveState();
+            updateUI();
+        });
+
+        const MAARIF_GROUPS = {
+            1: ["A", "N", "E", "T", "İ", "L"],
+            2: ["A", "N", "E", "T", "İ", "L", "O", "K", "U", "R", "I", "M"],
+            3: ["A", "N", "E", "T", "İ", "L", "O", "K", "U", "R", "I", "M", "Ü", "S", "Ö", "Y", "D", "Z"],
+            4: ["A", "N", "E", "T", "İ", "L", "O", "K", "U", "R", "I", "M", "Ü", "S", "Ö", "Y", "D", "Z", "Ç", "B", "G", "C", "Ş"],
+            5: [...MAARIF_LETTERS]
+        };
+
+        const GROUP_NEW_LETTERS = {
+            1: "L",
+            2: "M",
+            3: "Z",
+            4: "Ş",
+            5: "J"
+        };
+
+        groupSelectBtns.forEach(btn => {
+            btn.addEventListener("click", () => {
+                if (state.isSpinning) return;
+                const groupNum = Number(btn.dataset.group);
+                state.selectedLetters = [...MAARIF_GROUPS[groupNum]];
+                state.lastFocusedLetter = GROUP_NEW_LETTERS[groupNum];
+
+                ensureValidSelectedCategory();
+                saveState();
+                updateUI();
+            });
+        });
+
+        clearLetterFilterBtn.addEventListener("click", () => {
+            if (state.isSpinning) return;
+            state.selectedLetters = [];
+            state.lastFocusedLetter = "R";
+            ensureValidSelectedCategory();
+            saveState();
+            updateUI();
+        });
+
+        listenBtn.addEventListener("click", () => {
+            if (state.lastWinnerRaw) speakTurkish(state.lastWinnerRaw);
+        });
+
+        syllableBtn.addEventListener("click", () => {
+            if (!state.lastWinnerRaw) return;
+            const syllables = splitTurkishSyllables(state.lastWinnerRaw);
+            syllableBreakdownBox.innerHTML = "";
+            const sylColors = ["bg-rose-600", "bg-sky-600", "bg-emerald-600", "bg-purple-600", "bg-amber-600"];
+
+            syllables.forEach((syl, idx) => {
+                const box = document.createElement("span");
+                box.className = `${sylColors[idx % sylColors.length]} text-white font-display font-bold text-3xl sm:text-4xl px-5 py-2 rounded-2xl shadow-md animate-bounce`;
+                box.style.animationDelay = `${idx * 0.12}s`;
+                box.style.animationIterationCount = "2";
+                box.textContent = formatTurkishText(syl);
+                syllableBreakdownBox.appendChild(box);
+            });
+            syllableBreakdownBox.classList.remove("hidden");
+
+            if ("speechSynthesis" in window) {
+                window.speechSynthesis.cancel();
+                syllables.forEach(s => {
+                    const u = new SpeechSynthesisUtterance(s.toLocaleLowerCase("tr-TR"));
+                    u.lang = "tr-TR";
+                    u.rate = 0.75;
+                    window.speechSynthesis.speak(u);
+                });
+                const fullU = new SpeechSynthesisUtterance(state.lastWinnerRaw.toLocaleLowerCase("tr-TR"));
+                fullU.lang = "tr-TR";
+                fullU.rate = 0.85;
+                window.speechSynthesis.speak(fullU);
+            }
+        });
+
+        aferinBtn.addEventListener("click", () => {
+            if (state.lastWinnerRaw) {
+                state.readHistory.unshift(state.lastWinnerRaw);
+                state.lastWinnerRaw = null;
+                saveState();
+                updateUI();
+            }
+            if (typeof confetti === "function") {
+                confetti({ particleCount: 90, spread: 80, origin: { y: 0.55 } });
+            }
+            resultModal.classList.add("hidden");
+            resultModal.classList.remove("flex");
+        });
+
+        backToWheelBtn.addEventListener("click", () => {
+            resultModal.classList.add("hidden");
+            resultModal.classList.remove("flex");
+        });
+
+        restoreAllReadBtn.addEventListener("click", () => {
+            state.readHistory = [];
+            saveState();
+            updateUI();
+        });
+
+        quickRestoreBtn.addEventListener("click", () => {
+            if (state.allItems.length === 0) {
+                state.allItems = [...new Set([...MAARIF_LETTERS, ...PDF_EXTRACTED_ITEMS])];
+                state.manualTextItems = [...INITIAL_TEXT_ITEMS];
+            }
+            state.readHistory = [];
+            saveState();
+            updateUI();
+        });
+
+        openManageModalBtn.addEventListener("click", () => {
+            addFeedbackMsg.classList.add("hidden");
+            renderManageList();
+            manageModal.classList.remove("hidden");
+            manageModal.classList.add("flex");
+            setTimeout(() => newItemsInput.focus(), 100);
+        });
+
+        function closeManageModal() {
+            manageModal.classList.add("hidden");
+            manageModal.classList.remove("flex");
+        }
+
+        closeManageModalBtn.addEventListener("click", closeManageModal);
+        doneManageBtn.addEventListener("click", closeManageModal);
+
+        addItemsBtn.addEventListener("click", () => handleAddNewItems(false));
+        addAsTextBtn.addEventListener("click", () => handleAddNewItems(true));
+        newItemsInput.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" && !e.shiftKey) {
+                e.preventDefault();
+                handleAddNewItems(false);
+            }
+        });
+
+        resetToDocsBtn.addEventListener("click", () => {
+            state.allItems = [...new Set([...MAARIF_LETTERS, ...PDF_EXTRACTED_ITEMS])];
+            state.manualTextItems = [...INITIAL_TEXT_ITEMS];
+            state.readHistory = [];
+            state.selectedCategory = 2;
+            saveState();
+            updateUI();
+        });
+
+        resetToLettersBtn.addEventListener("click", () => {
+            state.allItems = [...MAARIF_LETTERS];
+            state.manualTextItems = [];
+            state.readHistory = [];
+            state.selectedCategory = 1;
+            saveState();
+            updateUI();
+        });
+
+        clearAllBtn.addEventListener("click", () => {
+            state.allItems = [];
+            state.manualTextItems = [];
+            state.readHistory = [];
+            state.selectedCategory = "ALL";
+            saveState();
+            updateUI();
+        });
+
+        toggleCaseBtn.addEventListener("click", () => {
+            state.isUpperCase = !state.isUpperCase;
+            saveState();
+            updateUI();
+        });
+
+        toggleSoundBtn.addEventListener("click", () => {
+            state.soundEnabled = !state.soundEnabled;
+            saveState();
+            updateUI();
+        });
+
+        fullscreenBtn.addEventListener("click", () => {
+            if (!document.fullscreenElement) {
+                document.documentElement.requestFullscreen().catch(() => {});
+            } else {
+                document.exitFullscreen().catch(() => {});
+            }
+        });
+
+        window.addEventListener("keydown", (e) => {
+            if (e.code === "Space" && manageModal.classList.contains("hidden") && resultModal.classList.contains("hidden")) {
+                e.preventDefault();
+                spinWheel(1);
+            } else if (e.code === "Escape") {
+                optionsMenu.classList.add("hidden");
+                closeManageModal();
+                resultModal.classList.add("hidden");
+                resultModal.classList.remove("flex");
+            }
+        });
+
+        window.addEventListener("resize", resizeCanvas);
+
+        // =====================================================================
+        // 9. BAŞLATMA
+        // =====================================================================
+        window.addEventListener("load", () => {
+            buildCarnivalBulbs();
+            loadState();
+            updateUI();
+            resizeCanvas();
+        });
+    </script>
+</body>
+</html>
